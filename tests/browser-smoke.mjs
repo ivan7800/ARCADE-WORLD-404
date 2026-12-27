@@ -10,6 +10,8 @@ try {
  await page.locator('#enter').click();
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#menu')).display==='none');
  await page.waitForTimeout(1000);
+ await page.evaluate(()=>document.exitPointerLock?.());
+ await page.waitForFunction(()=>!document.pointerLockElement);
  await page.locator('#browse').click();
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#menu')).display!=='none');
  for(const name of ['NEON DREAMS','THE BLACK CATHEDRAL','THE OVERLOOK','MIDNIGHT HIGHWAY','THE ASYLUM','THE LAST STATION','THE CURSED VILLAGE']){
@@ -17,7 +19,9 @@ try {
   await page.waitForTimeout(350);
   await page.keyboard.press('h');
   await page.waitForTimeout(350);
-  await page.locator('#browse').click();
+  await page.evaluate(()=>document.exitPointerLock?.());
+ await page.waitForFunction(()=>!document.pointerLockElement);
+ await page.locator('#browse').click();
  }
  assert.deepEqual(errors,[]);
  console.log('PASS: boot, catalog, seven direct world accesses, hub return, no uncaught page errors');
