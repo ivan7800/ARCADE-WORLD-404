@@ -14,7 +14,8 @@ try {
  await page.waitForFunction(()=>!document.pointerLockElement);
  await page.locator('#browse').click();
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#menu')).display!=='none');
- for(const name of ['NEON DREAMS','THE BLACK CATHEDRAL','THE OVERLOOK','MIDNIGHT HIGHWAY','THE ASYLUM','THE LAST STATION','THE CURSED VILLAGE']){
+ for(const name of ['THE NAMELESS ABYSS','NEON DREAMS','THE BLACK CATHEDRAL','THE OVERLOOK','MIDNIGHT HIGHWAY','THE ASYLUM','THE LAST STATION','THE CURSED VILLAGE']){
+  await page.locator('.world-picker').filter({hasText:'Explorar un mundo directamente'}).evaluate(el=>el.open=true);
   await page.getByRole('button',{name:new RegExp('^'+name,'i')}).first().click();
   await page.waitForTimeout(350);
   await page.keyboard.press('h');
@@ -24,5 +25,5 @@ try {
  await page.locator('#browse').click();
  }
  assert.deepEqual(errors,[]);
- console.log('PASS: boot, catalog, seven direct world accesses, hub return, no uncaught page errors');
+ console.log('PASS: boot, catalog, eight direct world accesses, hub return, no uncaught page errors');
 } finally {await browser.close();}
